@@ -20,9 +20,9 @@ Convert scrap-chef into a monorepo with shared code. Keep the Next.js web app in
    - Include shared hooks that work in both environments (custom fetch logic)
    - Dependencies: only `zod`, `react` (peer dependency)
 
-3. Create root `turbo.json` or `pnpm-workspace.yaml`:
-   - Configure monorepo tooling (pnpm recommended for workspaces)
-   - Define build pipeline (core builds first, then web/mobile)
+3. Configure root `package.json` workspaces:
+   - npm workspaces support built-in (npm 7+)
+   - Define workspaces array: `["web", "mobile", "packages/core"]`
 
 ### Phase 2: Extract Shared Code (*parallel with Phase 1*)
 1. Move types to `packages/core/src/types/`:
@@ -176,7 +176,7 @@ Convert scrap-chef into a monorepo with shared code. Keep the Next.js web app in
 
 ## Decisions
 
-1. **Monorepo structure:** Using workspaces (pnpm) to allow code sharing while keeping web/mobile independent. Turbo optional but helpful for build orchestration.
+1. **Monorepo structure:** Using npm workspaces (v7+) to allow code sharing while keeping web/mobile independent. Local packages referenced via `file:` protocol in package.json.
 2. **Backend:** Kept as-is. The Next.js API route remains in `web/api/`. Mobile calls the same backend (ensure CORS if hosted separately).
 3. **Shared code scope:** Only types, API utilities, and schema validation shared. UI components, state persistence, and routing remain platform-specific.
 4. **Data persistence:** AsyncStorage for mobile (simple key-value). localStorage remains for web. No cloud sync in MVP.
