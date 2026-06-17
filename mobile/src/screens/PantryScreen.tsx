@@ -20,7 +20,7 @@ export function PantryScreen() {
       alert('Please add at least one ingredient');
       return;
     }
-    await generateRecipe({ items: itemNames, filters });
+    generateRecipe({ items: itemNames, filters });
     router.push('/recipe');
   };
 
